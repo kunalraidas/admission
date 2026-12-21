@@ -2,7 +2,7 @@
 
 A Spring Boot REST backend for a college admission workflow: prospective students register as leads, submit an application with documents, get automatic follow-up emails, and are admitted or rejected by an admin. Admitted students are promoted to the `STUDENT` role and unlock an ERP dashboard.
 
-![Java](https://img.shields.io/badge/Java-17-orange) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0-brightgreen) ![SQL Server](https://img.shields.io/badge/DB-SQL%20Server-blue) ![License](https://img.shields.io/badge/license-MIT-lightgrey)
+[![CI](https://github.com/kunalraidas/admission/actions/workflows/ci.yml/badge.svg)](https://github.com/kunalraidas/admission/actions/workflows/ci.yml) ![Java](https://img.shields.io/badge/Java-17-orange) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0-brightgreen) ![SQL Server](https://img.shields.io/badge/DB-SQL%20Server-blue) ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
 ## Features
 
@@ -95,10 +95,17 @@ The API starts on `http://localhost:8080`. Tables are created automatically (`dd
 | `UPLOAD_DIR` | Folder for uploaded documents |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME` | Default admin created on first start |
 
+## Tests
+
+```bash
+./mvnw test
+```
+
+Tests run against an in-memory H2 database, so they need no SQL Server, mail account or `.env`. They cover JWT signing and validation, registration and login, the application and approval workflow, and the role rules end to end through the real security filter. GitHub Actions runs them on every push and pull request.
+
 ## Roadmap
 
 - [ ] OpenAPI / Swagger UI docs
-- [ ] Integration tests and GitHub Actions CI
 - [ ] Docker Compose setup with SQL Server
 - [ ] React frontend
 
